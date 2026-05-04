@@ -1,0 +1,336 @@
+{
+  "stats": {
+    "total_packets": 150,
+    "anomalies_detected": 20,
+    "devices_isolated": 0,
+    "started_at": "2026-05-04T15:19:37.847792"
+  },
+  "devices": [
+    {
+      "device_id": "PWR-001",
+      "device_type": "power_meter",
+      "location": "District-A",
+      "ip_address": "192.168.10.1",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.251469",
+      "packet_count": 12,
+      "alert_count": 0
+    },
+    {
+      "device_id": "PWR-002",
+      "device_type": "power_meter",
+      "location": "District-B",
+      "ip_address": "192.168.10.2",
+      "is_isolated": false,
+      "threat_level": "medium",
+      "anomaly_score": 0.49722468084321275,
+      "last_seen": "2026-05-04T15:19:41.268931",
+      "packet_count": 12,
+      "alert_count": 6
+    },
+    {
+      "device_id": "PWR-003",
+      "device_type": "power_meter",
+      "location": "District-C",
+      "ip_address": "192.168.10.3",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:40.983460",
+      "packet_count": 15,
+      "alert_count": 0
+    },
+    {
+      "device_id": "CAM-001",
+      "device_type": "camera",
+      "location": "Main-Square",
+      "ip_address": "192.168.20.1",
+      "is_isolated": false,
+      "threat_level": "medium",
+      "anomaly_score": 0.49627809601922795,
+      "last_seen": "2026-05-04T15:19:41.304394",
+      "packet_count": 15,
+      "alert_count": 5
+    },
+    {
+      "device_id": "CAM-002",
+      "device_type": "camera",
+      "location": "North-Gate",
+      "ip_address": "192.168.20.2",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:40.377591",
+      "packet_count": 9,
+      "alert_count": 0
+    },
+    {
+      "device_id": "CAM-003",
+      "device_type": "camera",
+      "location": "Market-Street",
+      "ip_address": "192.168.20.3",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.212261",
+      "packet_count": 12,
+      "alert_count": 0
+    },
+    {
+      "device_id": "WTR-001",
+      "device_type": "water_sensor",
+      "location": "Reservoir-1",
+      "ip_address": "192.168.30.1",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.288335",
+      "packet_count": 15,
+      "alert_count": 5
+    },
+    {
+      "device_id": "WTR-002",
+      "device_type": "water_sensor",
+      "location": "Pipe-Network-A",
+      "ip_address": "192.168.30.2",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.003503",
+      "packet_count": 14,
+      "alert_count": 0
+    },
+    {
+      "device_id": "TRF-001",
+      "device_type": "traffic_sensor",
+      "location": "Intersection-1",
+      "ip_address": "192.168.40.1",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.060240",
+      "packet_count": 15,
+      "alert_count": 0
+    },
+    {
+      "device_id": "TRF-002",
+      "device_type": "traffic_sensor",
+      "location": "Highway-Entry",
+      "ip_address": "192.168.40.2",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.323531",
+      "packet_count": 11,
+      "alert_count": 4
+    },
+    {
+      "device_id": "AIR-001",
+      "device_type": "air_quality",
+      "location": "Park-Central",
+      "ip_address": "192.168.50.1",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.099679",
+      "packet_count": 7,
+      "alert_count": 0
+    },
+    {
+      "device_id": "AIR-002",
+      "device_type": "air_quality",
+      "location": "Industrial-Zone",
+      "ip_address": "192.168.50.2",
+      "is_isolated": false,
+      "threat_level": "normal",
+      "anomaly_score": 0.0,
+      "last_seen": "2026-05-04T15:19:41.342279",
+      "packet_count": 13,
+      "alert_count": 0
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "8ca509a0-7815-4121-9867-5e172cb580aa",
+      "device_id": "WTR-001",
+      "timestamp": "2026-05-04T15:19:38.507686",
+      "threat_level": "medium",
+      "anomaly_score": 0.4943,
+      "description": "Suspicious pattern: entropy=1.56, external=False",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "2deb7bf4-91b5-4ed7-b7c1-ce012d4dc521",
+      "device_id": "TRF-002",
+      "timestamp": "2026-05-04T15:19:38.882032",
+      "threat_level": "medium",
+      "anomaly_score": 0.4821,
+      "description": "Suspicious pattern: entropy=7.36, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "c1cd78db-7875-4697-a7c0-dbc9b6fa6da6",
+      "device_id": "WTR-001",
+      "timestamp": "2026-05-04T15:19:39.309007",
+      "threat_level": "medium",
+      "anomaly_score": 0.4943,
+      "description": "Suspicious pattern: entropy=1.28, external=False",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "b7483a62-0e69-40e3-bc8f-57f70c694a49",
+      "device_id": "PWR-002",
+      "timestamp": "2026-05-04T15:19:39.390124",
+      "threat_level": "medium",
+      "anomaly_score": 0.4972,
+      "description": "Suspicious pattern: entropy=7.57, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "e8a42640-0a0e-47fe-b559-11f35eeb15ff",
+      "device_id": "CAM-001",
+      "timestamp": "2026-05-04T15:19:39.540078",
+      "threat_level": "medium",
+      "anomaly_score": 0.4823,
+      "description": "Suspicious pattern: entropy=7.61, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "ca4173f0-a5ff-40d8-80e0-ea6e0e78090f",
+      "device_id": "WTR-001",
+      "timestamp": "2026-05-04T15:19:39.731166",
+      "threat_level": "medium",
+      "anomaly_score": 0.4904,
+      "description": "Suspicious pattern: entropy=1.63, external=False",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "bced8175-3d83-4cc4-973c-b6ab65d1282e",
+      "device_id": "TRF-002",
+      "timestamp": "2026-05-04T15:19:40.002864",
+      "threat_level": "medium",
+      "anomaly_score": 0.4838,
+      "description": "Suspicious pattern: entropy=7.94, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "f572fb18-5918-48b8-b9e6-d7f45bce1fdd",
+      "device_id": "CAM-001",
+      "timestamp": "2026-05-04T15:19:40.072817",
+      "threat_level": "medium",
+      "anomaly_score": 0.4995,
+      "description": "Suspicious pattern: entropy=7.59, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "c16e6d93-c0c1-4440-abbf-784ac3130f8f",
+      "device_id": "TRF-002",
+      "timestamp": "2026-05-04T15:19:40.235854",
+      "threat_level": "medium",
+      "anomaly_score": 0.4801,
+      "description": "Suspicious pattern: entropy=7.98, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "55074696-fbe4-4f2f-83fc-d1944ebb1f66",
+      "device_id": "WTR-001",
+      "timestamp": "2026-05-04T15:19:40.473695",
+      "threat_level": "medium",
+      "anomaly_score": 0.4909,
+      "description": "Suspicious pattern: entropy=2.30, external=False",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "3daaa847-4d22-45d8-9da9-ce8b8f8cc47c",
+      "device_id": "TRF-002",
+      "timestamp": "2026-05-04T15:19:40.530806",
+      "threat_level": "medium",
+      "anomaly_score": 0.4844,
+      "description": "Suspicious pattern: entropy=7.81, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "c54dcf12-525d-43fb-8014-3e04b80867e0",
+      "device_id": "PWR-002",
+      "timestamp": "2026-05-04T15:19:40.550682",
+      "threat_level": "medium",
+      "anomaly_score": 0.4972,
+      "description": "Suspicious pattern: entropy=7.56, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "684b64d1-4ce3-4656-a24f-3c93b7db5579",
+      "device_id": "PWR-002",
+      "timestamp": "2026-05-04T15:19:40.570184",
+      "threat_level": "medium",
+      "anomaly_score": 0.4951,
+      "description": "Suspicious pattern: entropy=7.49, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "f0112ee0-f76e-4aa8-b738-d19e896cd3ae",
+      "device_id": "PWR-002",
+      "timestamp": "2026-05-04T15:19:40.589293",
+      "threat_level": "medium",
+      "anomaly_score": 0.4972,
+      "description": "Suspicious pattern: entropy=7.77, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "c19d5ed8-2f4c-410b-98e1-77f1bb10973a",
+      "device_id": "WTR-001",
+      "timestamp": "2026-05-04T15:19:40.665212",
+      "threat_level": "medium",
+      "anomaly_score": 0.4943,
+      "description": "Suspicious pattern: entropy=1.34, external=False",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "0eb4d3e1-77b7-4b95-9eca-1d863acefd94",
+      "device_id": "CAM-001",
+      "timestamp": "2026-05-04T15:19:40.834156",
+      "threat_level": "medium",
+      "anomaly_score": 0.4949,
+      "description": "Suspicious pattern: entropy=7.85, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "9ff1ae51-16b0-41b7-8eb4-be6248558b81",
+      "device_id": "CAM-001",
+      "timestamp": "2026-05-04T15:19:41.099319",
+      "threat_level": "medium",
+      "anomaly_score": 0.4949,
+      "description": "Suspicious pattern: entropy=7.85, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "581e6794-75aa-41af-b4a8-2aef141d0045",
+      "device_id": "PWR-002",
+      "timestamp": "2026-05-04T15:19:41.135250",
+      "threat_level": "medium",
+      "anomaly_score": 0.4904,
+      "description": "Suspicious pattern: entropy=7.51, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "1f7d5d78-bffb-4f76-b7de-c5acd543b407",
+      "device_id": "PWR-002",
+      "timestamp": "2026-05-04T15:19:41.288137",
+      "threat_level": "medium",
+      "anomaly_score": 0.4972,
+      "description": "Suspicious pattern: entropy=7.76, external=True",
+      "action_taken": "Logged"
+    },
+    {
+      "alert_id": "d38ba7c9-dc8e-40b9-8b73-d09b83894093",
+      "device_id": "CAM-001",
+      "timestamp": "2026-05-04T15:19:41.323340",
+      "threat_level": "medium",
+      "anomaly_score": 0.4963,
+      "description": "Suspicious pattern: entropy=7.50, external=True",
+      "action_taken": "Logged"
+    }
+  ]
+}

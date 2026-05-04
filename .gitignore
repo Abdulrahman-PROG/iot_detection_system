@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+venv/
+.env
+
+# Logs & data (keep structure, ignore generated files)
+iot_ids/logs/*.log
+iot_ids/data/dashboard_data.json
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

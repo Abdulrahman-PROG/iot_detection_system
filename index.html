@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City IoT — Intrusion Detection System</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TOP NAV
+════════════════════════════════════════════════════════════ -->
+<nav class="topnav">
+  <div class="topnav__brand">
+    <span class="brand-icon">⬡</span>
+    <span class="brand-name">SmartCity<span class="brand-accent">IDS</span></span>
+  </div>
+  <div class="topnav__center">
+    <span class="live-pill" id="live-pill">
+      <span class="live-dot"></span>
+      <span id="live-label">IDLE</span>
+    </span>
+  </div>
+  <div class="topnav__right">
+    <span class="nav-clock mono" id="clock">--:--:--</span>
+    <span class="backend-badge" id="backend-badge" title="Backend connection status">
+      <span class="backend-dot" id="backend-dot"></span>
+      <span id="backend-label">Offline</span>
+    </span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN LAYOUT
+════════════════════════════════════════════════════════════ -->
+<main class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Stat cards -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Packets</div>
+        <div class="stat-value mono" id="s-packets">0</div>
+        <div class="stat-sub">processed</div>
+      </div>
+      <div class="stat-card stat-card--warn">
+        <div class="stat-label">Anomalies</div>
+        <div class="stat-value mono" id="s-anomalies">0</div>
+        <div class="stat-sub">detected</div>
+      </div>
+      <div class="stat-card stat-card--danger">
+        <div class="stat-label">Isolated</div>
+        <div class="stat-value mono" id="s-isolated">0</div>
+        <div class="stat-sub">devices</div>
+      </div>
+      <div class="stat-card stat-card--info">
+        <div class="stat-label">Alerts</div>
+        <div class="stat-value mono" id="s-alerts">0</div>
+        <div class="stat-sub">total</div>
+      </div>
+    </div>
+
+    <!-- Detection rate mini-bar -->
+    <div class="section-block">
+      <div class="section-title">Detection Rate</div>
+      <div class="rate-bar-wrap">
+        <div class="rate-bar" id="rate-bar" style="width:0%"></div>
+      </div>
+      <div class="rate-label"><span class="mono" id="rate-pct">0%</span> anomaly rate</div>
+    </div>
+
+    <!-- Controls -->
+    <div class="section-block">
+      <div class="section-title">Controls</div>
+      <div class="controls-stack">
+        <button class="btn btn--primary" id="toggle-btn" onclick="toggleSim()">
+          <span id="toggle-icon">▶</span> Start Simulation
+        </button>
+        <button class="btn btn--ghost" onclick="restoreAll()">↺ Restore All Devices</button>
+        <button class="btn btn--ghost" onclick="resetStats()">⊘ Reset Stats</button>
+      </div>
+      <div class="control-row">
+        <label class="control-label">Speed</label>
+        <select class="sel" id="speed-sel" onchange="setSpeed(this.value)">
+          <option value="900">Slow</option>
+          <option value="400" selected>Normal</option>
+          <option value="120">Fast</option>
+          <option value="40">Turbo</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <label class="control-label toggle-label">
+          <input type="checkbox" id="attack-toggle" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          Inject attacks
+        </label>
+      </div>
+      <div class="control-row">
+        <label class="control-label toggle-label">
+          <input type="checkbox" id="backend-toggle" onchange="toggleBackend()" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          Use backend API
+        </label>
+      </div>
+      <div class="backend-url-row" id="backend-url-row">
+        <input class="url-input" id="backend-url" type="text"
+               value="http://localhost:8000"
+               placeholder="http://localhost:8000" />
+        <button class="btn btn--sm btn--ghost" onclick="checkBackend()">Test</button>
+      </div>
+    </div>
+
+    <!-- Attack legend -->
+    <div class="section-block">
+      <div class="section-title">Attack Targets</div>
+      <div class="legend-list">
+        <div class="legend-item"><span class="legend-id">PWR-002</span><span class="legend-type atk-ddos">DDoS Flood</span></div>
+        <div class="legend-item"><span class="legend-id">CAM-001</span><span class="legend-type atk-botnet">Botnet C2</span></div>
+        <div class="legend-item"><span class="legend-id">WTR-001</span><span class="legend-type atk-scan">Port Scan</span></div>
+        <div class="legend-item"><span class="legend-id">TRF-002</span><span class="legend-type atk-exfil">Data Exfil</span></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- CENTRE CONTENT -->
+  <section class="content">
+
+    <!-- Anomaly score sparkline -->
+    <div class="panel panel--chart">
+      <div class="panel__header">
+        <span class="panel__title">Anomaly Score — Last 40 Packets</span>
+        <span class="panel__meta mono" id="chart-meta">0 events</span>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-y-labels">
+          <span>1.0</span><span>0.65</span><span>0.45</span><span>0.25</span><span>0</span>
+        </div>
+        <!-- Threshold lines -->
+        <div class="chart-area" id="chart-area">
+          <div class="threshold-line" style="bottom: 82%" title="CRITICAL ≥0.82"></div>
+          <div class="threshold-line tl--high" style="bottom: 65%" title="HIGH ≥0.65"></div>
+          <div class="threshold-line tl--medium" style="bottom: 45%" title="MEDIUM ≥0.45"></div>
+          <div class="threshold-line tl--low" style="bottom: 25%" title="LOW ≥0.25"></div>
+          <div class="chart-bars" id="chart-bars"></div>
+        </div>
+        <div class="chart-legend">
+          <span class="cl-item cl--critical">CRITICAL</span>
+          <span class="cl-item cl--high">HIGH</span>
+          <span class="cl-item cl--medium">MEDIUM</span>
+          <span class="cl-item cl--low">LOW</span>
+          <span class="cl-item cl--normal">NORMAL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Device grid -->
+    <div class="panel">
+      <div class="panel__header">
+        <span class="panel__title">Device Fleet <span class="panel__count" id="fleet-count">12 devices</span></span>
+        <div class="fleet-filters">
+          <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">All</button>
+          <button class="filter-btn" data-filter="alert" onclick="setFilter(this,'alert')">Alerting</button>
+          <button class="filter-btn" data-filter="isolated" onclick="setFilter(this,'isolated')">Isolated</button>
+        </div>
+      </div>
+      <div class="device-grid" id="device-grid"></div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT PANEL — alerts -->
+  <aside class="alert-panel">
+    <div class="panel__header">
+      <span class="panel__title">Live Alert Feed</span>
+      <button class="btn btn--xs btn--ghost" onclick="clearAlertFeed()">Clear</button>
+    </div>
+    <div class="alert-feed" id="alert-feed">
+      <div class="feed-empty">
+        <span class="feed-empty-icon">🛡</span>
+        <span>System nominal — no alerts</span>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DEVICE DETAIL MODAL
+════════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()"></div>
+<div class="modal" id="device-modal">
+  <div class="modal__header">
+    <div>
+      <div class="modal__title" id="modal-title">—</div>
+      <div class="modal__sub" id="modal-sub">—</div>
+    </div>
+    <button class="modal__close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal__body">
+    <div class="modal-stats">
+      <div class="mstat"><div class="mstat__label">Threat Level</div><div class="mstat__val" id="md-threat">—</div></div>
+      <div class="mstat"><div class="mstat__label">Anomaly Score</div><div class="mstat__val mono" id="md-score">—</div></div>
+      <div class="mstat"><div class="mstat__label">Packets</div><div class="mstat__val mono" id="md-packets">—</div></div>
+      <div class="mstat"><div class="mstat__label">Alerts</div><div class="mstat__val mono" id="md-alerts">—</div></div>
+      <div class="mstat"><div class="mstat__label">IP Address</div><div class="mstat__val mono" id="md-ip">—</div></div>
+      <div class="mstat"><div class="mstat__label">Last Seen</div><div class="mstat__val mono" id="md-lastseen">—</div></div>
+    </div>
+    <div class="modal-history" id="modal-history"></div>
+    <div class="modal-actions">
+      <button class="btn btn--danger" id="modal-isolate-btn" onclick="modalIsolate()">Isolate Device</button>
+      <button class="btn btn--ghost" onclick="modalRestore()">Restore Device</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TOAST
+════════════════════════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
